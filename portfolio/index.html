@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<!--
+  PLACEHOLDERS TO REPLACE:
+  - Cover & About: search "REPLACE" for profile photo img src (use images/photo.jpg or your URL).
+  - CV button: href="#PUT_YOUR_CV_LINK_HERE" → your Google Drive or PDF link.
+  - Education: "Your University Name" → your actual university name.
+  - Projects: each project card has href="#PUT_LINK_..." and img src → your project links and images.
+  - Certificates: each cert card has href="#PUT_LINK_..." and img src → your Drive links and certificate images.
+  - Contact: WhatsApp wa.me number, email mailto:, LinkedIn profile URL.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rawan Ghonamy | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ========== CSS Variables ========== */
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --text-primary: #f5f5f5;
+      --text-secondary: #b0b0b0;
+      --accent: #e91e8c;
+      --accent-light: #ff4da6;
+      --accent-glow: rgba(233, 30, 140, 0.4);
+      --card-border: rgba(233, 30, 140, 0.3);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Light mode */
+    [data-theme="light"] {
+      --bg-primary: #f8f8f8;
+      --bg-secondary: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --accent-glow: rgba(233, 30, 140, 0.25);
+      --card-border: rgba(233, 30, 140, 0.4);
+    }
+
+    /* ========== Reset & Base ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* ========== Navbar ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      transition: background 0.3s;
+    }
+
+    [data-theme="light"] .navbar {
+      background: rgba(248, 248, 248, 0.95);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-toggle, .lang-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .theme-toggle:hover, .lang-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    /* ========== Sections common ========== */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    .section-title span {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+    }
+
+    /* ========== Cover Section ========== */
+    #cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+
+    #cover::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      filter: blur(120px);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    #cover::after {
+      content: '';
+      position: absolute;
+      bottom: 20%;
+      right: 10%;
+      width: 250px;
+      height: 250px;
+      background: var(--accent);
+      filter: blur(100px);
+      opacity: 0.1;
+      border-radius: 50%;
+    }
+
+    .cover-photo-wrapper {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    /* REPLACE: src with your actual profile photo path (e.g. images/photo.jpg) */
+    .cover-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(233, 30, 140, 0.2);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .cover-name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .cover-title {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .cv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .cv-btn:hover {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 25px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    /* ========== About Me ========== */
+    #about {
+      background: var(--bg-secondary);
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .about-photo-wrap {
+      flex: 0 0 280px;
+    }
+
+    /* REPLACE: src with your about section photo */
+    .about-photo {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========== Education ========== */
+    .education-card {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 30px var(--accent-glow), var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .education-card:hover {
+      box-shadow: 0 0 45px var(--accent-glow), 0 0 60px rgba(233, 30, 140, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .education-card h3 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .education-card .years {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .education-card .focus {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* ========== Projects ========== */
+    #projects {
+      background: var(--bg-secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 0 25px var(--accent-glow);
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+
+    .project-img-wrap {
+      height: 180px;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    /* REPLACE: each project image src with your actual image URLs */
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .project-card .content {
+      padding: 1.25rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .project-tools span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ========== Services ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 0 25px var(--accent-glow);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .service-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========== Certificates ========== */
+    #certificates {
+      background: var(--bg-secondary);
+    }
+
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .cert-card:hover {
+      box-shadow: 0 0 20px var(--accent-glow);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .cert-img-wrap {
+      height: 140px;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    /* REPLACE: each certificate image src with your actual certificate image URLs */
+    .cert-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cert-card .content {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .cert-card h4 {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    /* ========== Contact ========== */
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .contact-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 1rem 1.5rem;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    .contact-list a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .contact-list .icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .cover-name {
+        font-size: 1.7rem;
+      }
+
+      .cover-title {
+        font-size: 0.9rem;
+      }
+
+      .cover-photo {
+        width: 180px;
+        height: 180px;
+      }
+
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-photo-wrap {
+        flex: none;
+      }
+
+      .about-photo {
+        width: 220px;
+        height: 220px;
+      }
+
+      section {
+        padding: 3rem 1rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .certificates-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .certificates-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-list {
+        flex-direction: column;
+      }
+
+      .contact-list a {
+        justify-content: center;
+      }
+    }
+
+    /* RTL adjustments */
+    body.rtl .about-content {
+      flex-direction: row-reverse;
+    }
+
+    @media (max-width: 768px) {
+      body.rtl .about-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="#cover" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a></li>
+      <li><a href="#about" class="nav-link" data-en="About" data-ar="نبذة">About</a></li>
+      <li><a href="#education" class="nav-link" data-en="Education" data-ar="التعليم">Education</a></li>
+      <li><a href="#projects" class="nav-link" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+      <li><a href="#services" class="nav-link" data-en="Services" data-ar="الخدمات">Services</a></li>
+      <li><a href="#certificates" class="nav-link" data-en="Certificates" data-ar="الشهادات">Certificates</a></li>
+      <li><a href="#contact" class="nav-link" data-en="Contact" data-ar="تواصل">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="lang-toggle" id="langToggle">EN / AR</button>
+    </div>
+  </nav>
+
+  <!-- ========== Cover Section ========== -->
+  <section id="cover">
+    <div class="cover-photo-wrapper">
+      <!-- REPLACE: src with your profile photo path (e.g. images/photo.jpg) -->
+      <img src="https://placehold.co/400x400/1a1a1a/e91e8c?text=Your+Photo" alt="Rawan Ghonamy" class="cover-photo">
+    </div>
+    <h1 class="cover-name" data-en="Rawan Ghonamy" data-ar="روان غنيمي">Rawan Ghonamy</h1>
+    <p class="cover-title" data-en="AI Student | Data Analysis | Machine Learning | UI/UX Designer" data-ar="طالبة ذكاء اصطناعي | تحليل البيانات | تعلم الآلة | مصممة واجهات وتجربة المستخدم">AI Student | Data Analysis | Machine Learning | UI/UX Designer</p>
+    <!-- REPLACE: href with your actual CV link (Google Drive or direct PDF) -->
+    <a href="#PUT_YOUR_CV_LINK_HERE" class="cv-btn" target="_blank" rel="noopener">
+      <i class="fas fa-download"></i> <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
+    </a>
+  </section>
+
+  <!-- ========== About Me ========== -->
+  <section id="about">
+    <h2 class="section-title"><span data-en="About Me" data-ar="نبذة عني">About Me</span></h2>
+    <div class="about-content">
+      <div class="about-photo-wrap">
+        <!-- REPLACE: src with your about section photo -->
+        <img src="https://placehold.co/400x400/1a1a1a/e91e8c?text=About+Photo" alt="Rawan Ghonamy" class="about-photo">
+      </div>
+      <div class="about-text">
+        <p data-en="I'm an AI student passionate about Data Analysis, Machine Learning, and UI/UX design. I work on AI and data projects, from analysis and modeling to intuitive interfaces, and I enjoy turning complex ideas into clear, actionable outcomes." data-ar="أنا طالبة ذكاء اصطناعي شغوفة بتحليل البيانات وتعلم الآلة وتصميم واجهات وتجربة المستخدم. أعمل على مشاريع الذكاء الاصطناعي والبيانات، من التحليل والنمذجة إلى الواجهات البديهية، وأستمتع بتحويل الأفكار المعقدة إلى نتائج واضحة وقابلة للتطبيق.">
+          I'm an AI student passionate about Data Analysis, Machine Learning, and UI/UX design. I work on AI and data projects, from analysis and modeling to intuitive interfaces, and I enjoy turning complex ideas into clear, actionable outcomes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Education ========== -->
+  <section id="education">
+    <h2 class="section-title"><span data-en="Education" data-ar="التعليم">Education</span></h2>
+    <div class="education-card">
+      <!-- REPLACE: University name and years if different -->
+      <h3 data-en="Your University Name" data-ar="اسم جامعتك">Your University Name</h3>
+      <p class="years">2022 – 2026</p>
+      <p class="focus" data-en="Focus: AI, Data Analysis, Machine Learning, UI/UX Design" data-ar="التخصص: الذكاء الاصطناعي، تحليل البيانات، تعلم الآلة، تصميم واجهات وتجربة المستخدم">Focus: AI, Data Analysis, Machine Learning, UI/UX Design</p>
+    </div>
+  </section>
+
+  <!-- ========== Projects ========== -->
+  <section id="projects">
+    <h2 class="section-title"><span data-en="Projects" data-ar="المشاريع">Projects</span></h2>
+    <div class="projects-grid">
+      <!-- Project 1 - REPLACE: href and img src -->
+      <a href="#PUT_LINK_PROJECT_1" class="project-card" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="https://placehold.co/600x300/1a1a1a/e91e8c?text=Data+Analysis" alt="University Projects">
+        </div>
+        <div class="content">
+          <h3 data-en="University Projects: Data Analysis, ML, UI/UX, Design" data-ar="مشاريع جامعية: تحليل بيانات، تعلم آلة، واجهات، تصميم">University Projects: Data Analysis, ML, UI/UX, Design</h3>
+          <p data-en="Academic projects spanning data analysis, machine learning, and UI/UX design." data-ar="مشاريع أكاديمية في تحليل البيانات وتعلم الآلة وتصميم الواجهات.">Academic projects spanning data analysis, machine learning, and UI/UX design.</p>
+          <div class="project-tools">
+            <span><i class="fas fa-chart-line"></i> Analysis</span>
+            <span><i class="fas fa-brain"></i> ML</span>
+            <span><i class="fas fa-palette"></i> UI/UX</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 2 - REPLACE: href and img src -->
+      <a href="#PUT_LINK_GRADUATION_PROJECT" class="project-card" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="https://placehold.co/600x300/1a1a1a/e91e8c?text=IDS+Cyber+AI" alt="Graduation Project">
+        </div>
+        <div class="content">
+          <h3 data-en="Graduation Project: IDS Cyber AI" data-ar="مشروع التخرج: IDS Cyber AI">Graduation Project: IDS Cyber AI</h3>
+          <p data-en="Intrusion Detection System powered by AI for cybersecurity." data-ar="نظام كشف التسلل مدعوم بالذكاء الاصطناعي للأمن السيبراني.">Intrusion Detection System powered by AI for cybersecurity.</p>
+          <div class="project-tools">
+            <span><i class="fas fa-shield-alt"></i> Security</span>
+            <span><i class="fas fa-robot"></i> AI</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 3 - REPLACE: href and img src -->
+      <a href="#PUT_LINK_UIUX_CHANNELS" class="project-card" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="https://placehold.co/600x300/1a1a1a/e91e8c?text=UI+UX+Channels" alt="UI/UX Channels">
+        </div>
+        <div class="content">
+          <h3 data-en="UI/UX Channels Projects" data-ar="مشاريع قنوات واجهات المستخدم">UI/UX Channels Projects</h3>
+          <p data-en="Design projects for channels and platforms." data-ar="مشاريع تصميم للقنوات والمنصات.">Design projects for channels and platforms.</p>
+          <div class="project-tools">
+            <span><i class="fas fa-palette"></i> Figma</span>
+            <span><i class="fas fa-mobile-alt"></i> UI/UX</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 4 - REPLACE: href and img src -->
+      <a href="#PUT_LINK_DATA_ML" class="project-card" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="https://placehold.co/600x300/1a1a1a/e91e8c?text=Data+%26+ML" alt="Data & ML">
+        </div>
+        <div class="content">
+          <h3 data-en="Data Analysis & ML Projects" data-ar="مشاريع تحليل البيانات وتعلم الآلة">Data Analysis & ML Projects</h3>
+          <p data-en="Data analysis and machine learning implementations." data-ar="تحليل البيانات وتطبيقات تعلم الآلة.">Data analysis and machine learning implementations.</p>
+          <div class="project-tools">
+            <span><i class="fas fa-database"></i> Data</span>
+            <span><i class="fas fa-brain"></i> ML</span>
+            <span><i class="fab fa-python"></i> Python</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== Services ========== -->
+  <section id="services">
+    <h2 class="section-title"><span data-en="Services" data-ar="الخدمات">Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">📊</div>
+        <h3 data-en="Data Analysis" data-ar="تحليل البيانات">Data Analysis</h3>
+        <p data-en="Extract insights from data with clear visualizations and reports." data-ar="استخراج رؤى من البيانات مع تصورات وتقارير واضحة.">Extract insights from data with clear visualizations and reports.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🤖</div>
+        <h3 data-en="Machine Learning" data-ar="تعلم الآلة">Machine Learning</h3>
+        <p data-en="Build and deploy ML models for prediction and automation." data-ar="بناء ونشر نماذج تعلم الآلة للتنبؤ والأتمتة.">Build and deploy ML models for prediction and automation.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🎨</div>
+        <h3 data-en="UI/UX Design" data-ar="تصميم واجهات وتجربة المستخدم">UI/UX Design</h3>
+        <p data-en="Design intuitive and user-friendly interfaces." data-ar="تصميم واجهات بديهية وسهلة الاستخدام.">Design intuitive and user-friendly interfaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Certificates ========== -->
+  <section id="certificates">
+    <h2 class="section-title"><span data-en="Certificates" data-ar="الشهادات">Certificates</span></h2>
+    <div class="certificates-grid">
+      <!-- REPLACE: each href and img src with your certificate links and images -->
+      <a href="#PUT_LINK_IBM" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=IBM+Cert" alt="IBM Certificate">
+        </div>
+        <div class="content"><h4>IBM Certificate</h4></div>
+      </a>
+      <a href="#PUT_LINK_HUAWEI" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=Huawei+Cert" alt="Huawei Certificate">
+        </div>
+        <div class="content"><h4>Huawei Certificate</h4></div>
+      </a>
+      <a href="#PUT_LINK_CERT_3" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=Cert+3" alt="Certificate 3">
+        </div>
+        <div class="content"><h4 data-en="Certificate 3" data-ar="الشهادة ٣">Certificate 3</h4></div>
+      </a>
+      <a href="#PUT_LINK_CERT_4" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=Cert+4" alt="Certificate 4">
+        </div>
+        <div class="content"><h4 data-en="Certificate 4" data-ar="الشهادة ٤">Certificate 4</h4></div>
+      </a>
+      <a href="#PUT_LINK_CERT_5" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=Cert+5" alt="Certificate 5">
+        </div>
+        <div class="content"><h4 data-en="Certificate 5" data-ar="الشهادة ٥">Certificate 5</h4></div>
+      </a>
+      <a href="#PUT_LINK_CERT_6" class="cert-card" target="_blank" rel="noopener">
+        <div class="cert-img-wrap">
+          <img src="https://placehold.co/400x200/1a1a1a/e91e8c?text=Cert+6" alt="Certificate 6">
+        </div>
+        <div class="content"><h4 data-en="Certificate 6" data-ar="الشهادة ٦">Certificate 6</h4></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== Contact ========== -->
+  <section id="contact">
+    <h2 class="section-title"><span data-en="Contact" data-ar="تواصل">Contact</span></h2>
+    <ul class="contact-list">
+      <!-- REPLACE: href with your WhatsApp link (e.g. https://wa.me/201234567890) -->
+      <li>
+        <a href="https://wa.me/201234567890" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp icon"></i>
+          <span class="contact-text" data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
+        </a>
+      </li>
+      <!-- REPLACE: href and text with your email -->
+      <li>
+        <a href="mailto:your.email@example.com">
+          <i class="fas fa-envelope icon"></i>
+          <span class="contact-text">your.email@example.com</span>
+        </a>
+      </li>
+      <!-- REPLACE: href with your LinkedIn profile URL -->
+      <li>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">
+          <i class="fab fa-linkedin icon"></i>
+          <span class="contact-text" data-en="LinkedIn" data-ar="لينكد إن">LinkedIn</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <script>
+    // ========== Theme Toggle (Dark / Light) ==========
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeIcon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeIcon.className = next === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem('theme', next);
+    });
+
+    // ========== Language Toggle (EN / AR) ==========
+    const langToggle = document.getElementById('langToggle');
+    let currentLang = localStorage.getItem('lang') || 'en';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.body.classList.toggle('rtl', lang === 'ar');
+      document.documentElement.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+
+      document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+        if (el.querySelector('[data-en][data-ar]')) return; // only update leaf nodes
+        const text = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
+        if (text) el.textContent = text;
+      });
+
+      langToggle.textContent = lang === 'en' ? 'EN / AR' : 'EN / AR';
+      localStorage.setItem('lang', lang);
+    }
+
+    applyLang(currentLang);
+
+    langToggle.addEventListener('click', () => {
+      const next = currentLang === 'en' ? 'ar' : 'en';
+      applyLang(next);
+    });
+
+    // ========== Smooth scroll for navbar links ==========
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Optional: subtle cover image animation is already in CSS (float keyframes)
+  </script>
+</body>
+</html>

@@ -1,0 +1,1015 @@
+/* ============================================
+   Portfolio - Rawan Ghonamy
+   AI/Data portfolio: black + pink accent, glow
+   BG: #0A0A0A | Card: #1E1E1E | Primary: #FF69B4 | Secondary: #2EC4B6 | Text: #F0F0F0
+   ============================================ */
+
+/* ---------- Theme: Dark (default) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --card: #1E1E1E;
+  --primary: #FF69B4;
+  --accent: #2EC4B6;
+  --text: #F0F0F0;
+  --muted: #B0B0B0;
+  --navbar-bg: rgba(10, 10, 10, 0.95);
+  --glow-pink: rgba(255, 105, 180, 0.4);
+  --glow-pink-soft: rgba(255, 105, 180, 0.15);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --transition: 0.3s ease;
+}
+
+/* ---------- Theme: Light ---------- */
+[data-theme="light"] {
+  --bg: #F5F5F5;
+  --card: #FFFFFF;
+  --primary: #E91E8C;
+  --accent: #1BA89C;
+  --text: #1A1A1A;
+  --muted: #555;
+  --navbar-bg: rgba(255, 255, 255, 0.95);
+  --glow-pink: rgba(233, 30, 140, 0.25);
+  --glow-pink-soft: rgba(233, 30, 140, 0.1);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+[dir="rtl"] body {
+  text-align: right;
+}
+
+[dir="rtl"] .about-card,
+[dir="rtl"] .contact-icons {
+  direction: rtl;
+}
+
+/* ========== NAVBAR: black + pink accent ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--primary);
+  box-shadow: 0 4px 20px var(--glow-pink-soft);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform var(--transition), text-shadow var(--transition);
+}
+
+.logo:hover {
+  text-shadow: 0 0 20px var(--glow-pink);
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text);
+}
+
+.menu-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: var(--transition);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--navbar-bg);
+  flex-direction: column;
+  padding: 1rem;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.nav-links.is-open {
+  display: flex;
+}
+
+.nav-link {
+  padding: 0.65rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.nav-link:hover {
+  background: var(--glow-pink-soft);
+  color: var(--primary);
+  box-shadow: 0 0 20px var(--glow-pink-soft);
+}
+
+.nav-toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.toggle-btn:hover {
+  color: var(--primary);
+  box-shadow: 0 0 16px var(--glow-pink-soft);
+}
+
+.theme-toggle {
+  width: 2.75rem;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: inline;
+}
+
+.lang-sep {
+  color: var(--muted);
+}
+
+@media (min-width: 992px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    flex: 1;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* ========== COVER ========== */
+/* ================= COVER SECTION ================= */
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 6rem 1.5rem 2rem;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, var(--glow-pink-soft), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(46, 196, 182, 0.08), transparent);
+  pointer-events: none;
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 640px;
+}
+
+/* ===== الصورة الدايرة ===== */
+.cover-photo-wrap img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+/* ===== الاسم ===== */
+.cover-name {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ===== التخصص ===== */
+.cover-title {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ===== الزرارين جنب بعض ===== */
+.cover-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #0A0A0A;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px var(--glow-pink);
+}
+
+.btn-cv {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-cv:hover {
+  transform: translateY(-3px);
+  background: rgba(46, 196, 182, 0.15);
+  box-shadow: 0 8px 30px rgba(46, 196, 182, 0.3);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  padding: 4rem 1.5rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--text);
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--glow-pink-soft);
+}
+
+[dir="rtl"] .section-title::after {
+  left: auto;
+  right: 0;
+}
+
+/* ---------- Cards: black + pink glow ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 105, 180, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.glow-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 30px var(--glow-pink-soft), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- About Me ---------- */
+.about-card {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.about-photo-wrap {
+  justify-self: center;
+}
+
+.about-photo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 24px var(--glow-pink-soft);
+}
+
+.about-text {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Education: centered card, layered black + pink ---------- */
+.education-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.education-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 2.5rem;
+  text-align: center;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 40px var(--glow-pink-soft), inset 0 0 60px rgba(255, 105, 180, 0.03);
+}
+
+.education-icon {
+  color: var(--primary);
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px var(--glow-pink-soft));
+}
+
+.education-institution {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.education-period {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.education-desc {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- Projects: image on top, title, tools ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid var(--primary);
+}
+
+.project-body {
+  padding: 1.25rem;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Project tools: icons with text under each icon */
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 56px;
+}
+
+.tool-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.tool-item span {
+  font-size: 0.7rem;
+  color: var(--primary);
+  text-align: center;
+  max-width: 72px;
+}
+
+/* ---------- Skills & Tools: icons with labels, linked to projects ---------- */
+.skills-intro {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem 1rem;
+}
+
+.skill-item-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.skill-item-name {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.skill-item-used {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ---------- Services ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.service-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Certificates: grid, clickable, glow ---------- */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.cert-card {
+  padding: 1rem;
+}
+
+.cert-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cert-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 28px var(--glow-pink-soft);
+}
+
+.cert-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+.cert-link h3 {
+  font-size: 1.05rem;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+.cert-link:hover h3 {
+  color: var(--accent);
+}
+
+/* ---------- Rating: People Feedback — stars, review cards ---------- */
+.rating-summary {
+  text-align: center;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rating-stars-large {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: 0.2rem;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.rating-value-large {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 0.35rem;
+}
+
+.rating-count {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.rating-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  padding: 1.5rem;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glow-pink-soft);
+  border: 1px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.review-name {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.review-stars {
+  font-size: 0.9rem;
+  letter-spacing: 0.1rem;
+  color: var(--primary);
+  margin-top: 0.15rem;
+}
+
+.review-comment {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Contact: WhatsApp, Email, LinkedIn icons ---------- */
+.contact-section {
+  padding-bottom: 5rem;
+}
+
+.contact-card {
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-intro {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.contact-icon-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.contact-icon-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px var(--glow-pink-soft);
+  background: var(--glow-pink-soft);
+}
+
+.contact-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.contact-icon-label {
+  font-size: 0.85rem;
+  color: var(--text);
+  max-width: 140px;
+  word-break: break-word;
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 105, 180, 0.2);
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ========== Responsive ========== */
+@media (min-width: 768px) {
+  .section {
+    padding: 5rem 2rem;
+  }
+
+  .cover-inner {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .cover-content {
+    align-items: flex-start;
+  }
+
+  .cover-photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about-card {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .about-photo-wrap {
+    justify-self: start;
+  }
+
+  .about-photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .contact-icons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title::after {
+    width: 72px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* ===== ترتيب الكافر كله في نص الصفحة ===== */
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== الصورة دايرة ===== */
+.cover-photo-wrap img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+/* ===== النصوص تحت بعض ===== */
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* الاسم والوصف يبدأوا من نفس الخط */
+  gap: 1rem;
+}
+
+/* ===== الاسم ===== */
+.cover-name {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ===== الوصف تحت الاسم ===== */
+.cover-title {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== الزرارين جنب بعض ===== */
+.cover-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+/* ✅ Mobile Responsive Fix */
+@media (max-width: 768px) {
+
+  .cover-inner {
+    flex-direction: column;   /* بدل جنب بعض يبقوا تحت بعض */
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .cover-content {
+    align-items: center;      /* الاسم والوصف يبقوا في النص */
+  }
+
+  .cover-buttons {
+    justify-content: center;  /* الزرارين في النص */
+  }
+
+  .cover-photo-wrap img {
+    width: 150px;
+    height: 150px;
+  }
+}
+/* ====== باقي أكواد الـ CSS في style.css ====== */
+
+/* هنا تضعي كود الشهادات */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  align-items: start;
+  padding: 20px 0;
+}
+
+.cert-card {
+  width: 200px;
+  text-align: center;
+  background-color: #1c1c1c;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+}
+
+.cert-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cert-link h3 {
+  color: #fff;
+  font-size: 1rem;
+  margin: 0;
+} /* ===== Certificates Grid ===== */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  align-items: start;
+  padding: 20px 0;
+}
+
+.cert-card {
+  width: 100%;
+  max-width: 220px;
+  text-align: center;
+  background-color: var(--card);
+  padding: 15px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 15px var(--glow-pink-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px var(--glow-pink);
+}
+
+.cert-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cert-image {
+  width: 100%;
+  height: 150px;        /* ثابت لكل الصور */
+  object-fit: cover;    /* يحافظ على الشكل */
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 105, 180, 0.3);
+}
+
+.cert-link h3 {
+  color: var(--primary);
+  font-size: 1rem;
+  margin: 0;
+  transition: color 0.3s;
+}
+
+.cert-link:hover h3 {
+  color: var(--accent);
+}
